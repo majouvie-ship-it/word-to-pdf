@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Word转PDF</title>
+</head>
+<body>
+  <h2>Word 转 PDF</h2>
+
+  <input type="file" id="fileInput" />
+  <button onclick="upload()">转换</button>
+
+  <p id="status"></p>
+
+  <script>
+    async function upload() {
+      const file = document.getElementById("fileInput").files[0];
+      if (!file) return alert("请选择文件");
+
+      document.getElementById("status").innerText = "处理中...";
+
+      const res = await fetch('/api/convert', {
+        method: 'POST'
+      });
+
+      const data = await res.json();
+      console.log(data);
+
+      document.getElementById("status").innerText =
+        "任务已创建（下一步可以优化自动上传和下载）";
+    }
+  </script>
+</body>
+</html>
